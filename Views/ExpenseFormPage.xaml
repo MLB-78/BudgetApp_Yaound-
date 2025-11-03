@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BudgetApp.Views.ExpenseFormPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Nouvelle dépense">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Montant / Catégorie / Date -->
+            <Entry x:Name="AmountEntry"
+             Keyboard="Numeric"
+             Placeholder="Montant (€)"/>
+
+            <Picker x:Name="CategoryPicker"
+              Title="Catégorie" />
+
+            <DatePicker x:Name="DatePicker" />
+
+            <!-- AJOUT : rangée pour le switch + label alignés -->
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Switch x:Name="DeductSwitch" IsToggled="True"/>
+                <Label Text="Déduire ce montant du budget du mois" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <Editor x:Name="NoteEditor"
+              Placeholder="Note (optionnel)"
+              AutoSize="TextChanges"/>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Enregistrer" Clicked="OnSave" />
+                <Button Text="Annuler"    Clicked="OnCancel" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="ErrorLbl" TextColor="Red" IsVisible="False"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

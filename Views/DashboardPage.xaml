@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BudgetApp.Views.DashboardPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Dashboard">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label Text="Mois :" VerticalOptions="Center"/>
+                <DatePicker x:Name="MonthPicker" Format="MMMM yyyy" />
+                <Button Text="Appliquer" Clicked="OnApplyMonth"/>
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Frame Grid.Column="0" Padding="14" CornerRadius="16" HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="Budget" FontAttributes="Bold"/>
+                        <Label x:Name="BudgetLbl" FontSize="20"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Grid.Column="1" Padding="14" CornerRadius="16" HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="Dépensé" FontAttributes="Bold"/>
+                        <Label x:Name="SpentLbl" FontSize="20"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Grid.Column="2" Padding="14" CornerRadius="16" HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="Reste" FontAttributes="Bold"/>
+                        <Label x:Name="LeftLbl" FontSize="20"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <Label Text="Progression du budget" FontAttributes="Bold"/>
+            <ProgressBar x:Name="Progress" HeightRequest="12"/>
+            <Label x:Name="PercentLbl" TextColor="Gray"/>
+
+            <Frame Padding="14" CornerRadius="16" HasShadow="True">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="5 dernières dépenses du mois" FontAttributes="Bold"/>
+                    <CollectionView x:Name="PreviewList" SelectionMode="None" HeightRequest="220">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,*,Auto" Padding="6">
+                                    <Label Grid.Column="0" Text="{Binding Icon}" FontSize="18"/>
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="{Binding Category}" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Note}" TextColor="Gray" FontSize="12"/>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="{Binding Amount}" FontAttributes="Bold"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

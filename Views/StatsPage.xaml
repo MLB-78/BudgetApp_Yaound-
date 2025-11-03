@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BudgetApp.Views.StatsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Statistiques">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="Aperçu mensuel" Style="{StaticResource H1}"/>
+
+            <Frame>
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Mois :" VerticalOptions="Center" Style="{StaticResource MutedText}"/>
+                        <DatePicker x:Name="MonthPicker" Format="MMMM yyyy" />
+                        <Button Text="Filtrer" Clicked="OnFilter" Style="{StaticResource OutlineButton}"/>
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Frame Grid.Column="0">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Total dépensé" Style="{StaticResource MutedText}"/>
+                                <Label x:Name="SpentLbl" FontAttributes="Bold" FontSize="22"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame Grid.Column="1">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Budget" Style="{StaticResource MutedText}"/>
+                                <Label x:Name="BudgetLbl" FontAttributes="Bold" FontSize="22"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Répartition par catégorie" FontAttributes="Bold"/>
+
+            <CollectionView x:Name="CatList" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,6">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <HorizontalStackLayout Grid.Row="0" Grid.ColumnSpan="2" Spacing="8">
+                                    <Label Text="{Binding Icon}" FontSize="18"/>
+                                    <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                                    <Label Text="{Binding PercentText}" Style="{StaticResource MutedText}" />
+                                </HorizontalStackLayout>
+
+                                <ProgressBar Grid.Row="1" Grid.Column="0"
+                                             Progress="{Binding Percent}"
+                                             BackgroundColor="#EEF2FF" />
+
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding AmountText}"
+                                       FontAttributes="Bold" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

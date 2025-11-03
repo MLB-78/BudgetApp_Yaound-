@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application
+    x:Class="BudgetApp.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Application.Resources>
+
+        <!-- Palette -->
+        <Color x:Key="Bg">#F6F7FB</Color>
+        <Color x:Key="Card">#FFFFFF</Color>
+        <Color x:Key="Text">#111827</Color>
+        <Color x:Key="Muted">#6B7280</Color>
+        <Color x:Key="Primary">#2563EB</Color>
+        <!-- bleu moderne -->
+        <Color x:Key="PrimarySoft">#E3EEFF</Color>
+        <!-- fond doux -->
+        <Color x:Key="Danger">#EF4444</Color>
+        <Color x:Key="Success">#10B981</Color>
+
+        <!-- Shell / TabBar -->
+        <Style TargetType="Shell">
+            <Setter Property="ForegroundColor" Value="{StaticResource Text}" />
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="TitleColor" Value="{StaticResource Text}" />
+            <Setter Property="DisabledColor" Value="{StaticResource Muted}" />
+            <Setter Property="UnselectedColor" Value="{StaticResource Muted}" />
+            <Setter Property="TabBarForegroundColor" Value="{StaticResource Text}" />
+            <Setter Property="TabBarTitleColor" Value="{StaticResource Text}" />
+            <Setter Property="TabBarUnselectedColor" Value="{StaticResource Muted}" />
+            <Setter Property="TabBarBackgroundColor" Value="{StaticResource Card}" />
+        </Style>
+
+        <!-- Page bg -->
+        <Style TargetType="ContentPage">
+            <Setter Property="BackgroundColor" Value="{StaticResource Bg}" />
+        </Style>
+
+        <!-- Cards -->
+        <Style TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="HasShadow" Value="True" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="BorderColor" Value="#F0F1F5" />
+        </Style>
+
+        <!-- Titres / textes -->
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+        </Style>
+        <Style x:Key="H1" TargetType="Label">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="MutedText" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Muted}" />
+        </Style>
+
+        <!-- Boutons -->
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="12,10" />
+        </Style>
+        <Style x:Key="OutlineButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="TextColor" Value="{StaticResource Primary}" />
+            <Setter Property="BorderColor" Value="{StaticResource Primary}" />
+            <Setter Property="BorderWidth" Value="1.5" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="12,10" />
+        </Style>
+
+        <!-- Entrées -->
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="PlaceholderColor" Value="{StaticResource Muted}" />
+            <Setter Property="HeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="Editor">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="PlaceholderColor" Value="{StaticResource Muted}" />
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="HeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="HeightRequest" Value="44" />
+        </Style>
+
+        <!-- Barre de progression -->
+        <Style TargetType="ProgressBar">
+            <Setter Property="ProgressColor" Value="{StaticResource Primary}" />
+            <Setter Property="BackgroundColor" Value="{StaticResource PrimarySoft}" />
+            <Setter Property="HeightRequest" Value="10" />
+        </Style>
+    </Application.Resources>
+</Application>
